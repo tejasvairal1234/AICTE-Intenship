@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager with Progress Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 Task Manager</h1>
+            <p>Organize your tasks and track your progress</p>
+        </header>
+
+        <div class="progress-section">
+            <h2>📊 Progress Overview</h2>
+            <div class="progress-stats">
+                <div class="stat-card">
+                    <h3 id="total-tasks">0</h3>
+                    <p>Total Tasks</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="completed-tasks">0</h3>
+                    <p>Completed</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="pending-tasks">0</h3>
+                    <p>Pending</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="progress-percentage">0%</h3>
+                    <p>Progress</p>
+                </div>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <span class="progress-text" id="progress-text">0% Complete</span>
+            </div>
+        </div>
+
+        <div class="task-form-section">
+            <h2>➕ Add New Task</h2>
+            <form id="task-form">
+                <div class="form-group">
+                    <input type="text" id="task-title" placeholder="Task title" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="task-description" placeholder="Task description (optional)" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <select id="task-priority">
+                        <option value="low">Low Priority</option>
+                        <option value="medium">Medium Priority</option>
+                        <option value="high">High Priority</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <input type="date" id="task-due-date">
+                </div>
+                <button type="submit" id="add-task-btn">Add Task</button>
+                <button type="button" id="cancel-edit-btn" style="display: none;">Cancel Edit</button>
+            </form>
+        </div>
+
+        <div class="filter-section">
+            <h2>🔍 Filter Tasks</h2>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Tasks</button>
+                <button class="filter-btn" data-filter="pending">Pending</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+                <button class="filter-btn" data-filter="high">High Priority</button>
+            </div>
+        </div>
+
+        <div class="tasks-section">
+            <h2>📝 My Tasks</h2>
+            <div id="tasks-container">
+                <div class="empty-state" id="empty-state">
+                    <p>No tasks yet. Add your first task above! 🚀</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
